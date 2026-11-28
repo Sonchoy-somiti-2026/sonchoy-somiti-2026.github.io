@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>অভিনন্দন কার্ড - সঞ্চয় সমিতি ২০২৬</title>
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--tx:#14231c;--mu:#5d7068;--pr:#0f8a5f;--bd:#e0e8e3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;font-size:16px;line-height:1.5}
+header{background:linear-gradient(135deg,#0b6b49,#14a671);color:#fff;padding:18px 16px;text-align:center}
+header h1{margin:0;font-size:22px}
+main{max-width:520px;margin:0 auto;padding:12px}
+.box{background:var(--card);border-radius:14px;padding:14px;box-shadow:0 4px 18px rgba(15,60,40,.08);margin-bottom:14px}
+label{display:block;font-weight:600;margin:12px 0 6px}label:first-child{margin-top:0}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;background:#fff;color:var(--tx);font:inherit}
+textarea{min-height:130px;resize:vertical;line-height:1.6}
+.btn{width:100%;border:0;background:var(--pr);color:#fff;padding:13px;border-radius:12px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;margin-top:12px}
+.btn.g{background:#e0e8e3;color:var(--tx)}
+canvas{width:100%;height:auto;border-radius:12px;display:block;border:1px solid var(--bd)}
+.mu{color:var(--mu);font-size:13px;margin:8px 0 0}
+</style>
+</head>
+<body>
+<header><h1>অভিনন্দন কার্ড বানান</h1></header>
+<main>
+<div class="box">
+<label for="rl">পদ</label><select id="rl"></select>
+<label for="nm">নাম</label><input id="nm" type="text" placeholder="সদস্যের নাম" autocomplete="off">
+<label for="ph">ছবি</label><input id="ph" type="file" accept="image/*">
+<label for="du">দায়িত্বের লেখা (চাইলে বদলাতে পারবেন)</label><textarea id="du"></textarea>
+</div>
+<div class="box">
+<canvas id="cv" width="1080" height="1350"></canvas>
+<button class="btn" id="dl">ছবি হিসেবে সংরক্ষণ করুন</button>
+<button class="btn g" id="sh" style="display:none">শেয়ার করুন</button>
+<p class="mu" id="hint"></p>
+</div>
+</main>
+<script>
+var DUTY={
+"সভাপতি":"সমিতির সার্বিক কার্যক্রমের নেতৃত্ব প্রদান, পরিচালনা কমিটির সভা পরিচালনা এবং গুরুত্বপূর্ণ বিষয়ে দিকনির্দেশনা প্রদান করবেন।",
+"সহ-সভাপতি":"সভাপতিকে দায়িত্ব পালনে সহযোগিতা করবেন এবং সভাপতির অনুপস্থিতিতে অনুমোদিত নিয়ম অনুযায়ী দায়িত্ব পালন করবেন।",
+"সাধারণ সম্পাদক":"সমিতির প্রশাসনিক কার্যক্রম পরিচালনা, প্রয়োজনীয় নথিপত্র সংরক্ষণ এবং কমিটির সিদ্ধান্ত বাস্তবায়নের দায়িত্ব পালন করবেন।",
+"সহ-সাধারণ সম্পাদক":"সাধারণ সম্পাদককে সহযোগিতা করবেন এবং তাঁর অনুপস্থিতিতে নির্ধারিত দায়িত্ব পালন করবেন।",
+"কোষাধ্যক্ষ":"সমিতির যাবতীয় আর্থিক কার্যক্রমের প্রধান দায়িত্ব পালন করবেন। সদস্যদের মাসিক সঞ্চয়, মোট মূলধন, আয়-ব্যয়, বিনিয়োগ, মুনাফা ও লোকসানের হিসাব সংরক্ষণ ও তদারকি করবেন। নিয়মিত আর্থিক প্রতিবেদন প্রস্তুত করে পরিচালনা কমিটির কাছে উপস্থাপন করবেন।",
+"সহকারী কোষাধ্যক্ষ":"কোষাধ্যক্ষকে আর্থিক কার্যক্রম পরিচালনায় সহযোগিতা করবেন। সদস্যদের জমার তথ্য নথিভুক্ত করা, জমার রসিদ ও লেনদেনের প্রমাণ সংরক্ষণ, হিসাবের তথ্য যাচাই এবং মাসিক আর্থিক বিবরণী প্রস্তুতে সহায়তা করবেন। কোষাধ্যক্ষের অনুপস্থিতিতে অনুমোদিত দায়িত্ব পালন করবেন।",
+"সাংগঠনিক সম্পাদক":"সদস্যদের সঙ্গে যোগাযোগ, নতুন সদস্য অন্তর্ভুক্তির সাংগঠনিক কার্যক্রম এবং সদস্যসংক্রান্ত বিষয়গুলো তদারকি করবেন।",
+"কার্যনির্বাহী সদস্য":"সমিতির বিভিন্ন কার্যক্রমে সহযোগিতা করবেন এবং পরিচালনা কমিটির সিদ্ধান্ত বাস্তবায়নে অংশগ্রহণ করবেন।"
+};
+var $=function(i){return document.getElementById(i)};
+var rl=$("rl"),nm=$("nm"),du=$("du"),cv=$("cv"),ctx=cv.getContext("2d"),img=null;
+Object.keys(DUTY).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=k;rl.appendChild(o)});
+du.value=DUTY[rl.value];
+var FF='"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif';
+function wrap(t,w){
+  var out=[],words=t.split(/\s+/),line="";
+  words.forEach(function(x){
+    var tr=line?line+" "+x:x;
+    if(ctx.measureText(tr).width>w&&line){out.push(line);line=x}else line=tr;
+  });
+  if(line)out.push(line);return out;
+}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function draw(){
+  var W=1080,H=1350;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);
+  var g=ctx.createLinearGradient(0,0,W,380);g.addColorStop(0,"#0b6b49");g.addColorStop(1,"#14a671");
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,380);
+  ctx.textAlign="center";ctx.textBaseline="alphabetic";ctx.fillStyle="#fff";
+  ctx.globalAlpha=.92;ctx.font="500 34px "+FF;ctx.fillText("সঞ্চয় সমিতি ২০২৬",W/2,70);ctx.globalAlpha=1;
+  ctx.font="700 100px "+FF;ctx.fillText("অভিনন্দন",W/2,185);
+  ctx.globalAlpha=.95;ctx.font="400 34px "+FF;ctx.fillText("নতুন দায়িত্বপ্রাপ্ত হওয়ায় আন্তরিক অভিনন্দন ও শুভকামনা",W/2,255);ctx.globalAlpha=1;
+  var cx=W/2,cy=455,r=140;
+  ctx.beginPath();ctx.arc(cx,cy,r+18,0,Math.PI*2);ctx.fillStyle="#cfe9dc";ctx.fill();
+  ctx.beginPath();ctx.arc(cx,cy,r+8,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();
+  ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();
+  if(img){var s=Math.max(2*r/img.width,2*r/img.height),w=img.width*s,h=img.height*s;ctx.drawImage(img,cx-w/2,cy-h/2,w,h)}
+  else{ctx.fillStyle="#e3f5e8";ctx.fillRect(cx-r,cy-r,2*r,2*r);ctx.fillStyle="#0b6b49";ctx.font="400 40px "+FF;ctx.fillText("ছবি",cx,cy+14)}
+  ctx.restore();
+  ctx.fillStyle="#14231c";ctx.font="700 62px "+FF;
+  var name=nm.value.trim()||"সদস্যের নাম";
+  while(ctx.measureText(name).width>940&&parseInt(ctx.font.match(/(\d+)px/)[1])>36){ctx.font="700 "+(parseInt(ctx.font.match(/(\d+)px/)[1])-2)+"px "+FF}
+  ctx.fillText(name,cx,705);
+  ctx.font="600 40px "+FF;var rt=rl.value,pw=ctx.measureText(rt).width+80;
+  rr(cx-pw/2,730,pw,70,35);ctx.fillStyle="#0f8a5f";ctx.fill();
+  ctx.fillStyle="#fff";ctx.fillText(rt,cx,780);
+  ctx.fillStyle="#d4a93c";ctx.fillRect(cx-40,835,80,4);
+  ctx.fillStyle="#5d7068";ctx.font="500 32px "+FF;ctx.fillText("আপনার দায়িত্ব",cx,890);
+  ctx.textAlign="left";ctx.fillStyle="#14231c";
+  var txt=du.value.trim(),sz=40,lines,lh;
+  for(;sz>=24;sz-=2){ctx.font="400 "+sz+"px "+FF;lines=wrap(txt,900);lh=Math.round(sz*1.6);if(945+(lines.length-1)*lh<=1260)break}
+  lines.forEach(function(l,i){ctx.fillText(l,90,945+i*lh)});
+  ctx.fillStyle="#0b5d42";ctx.fillRect(0,1290,W,60);
+  ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font="400 28px "+FF;ctx.fillText("সঞ্চয় সমিতি ২০২৬ · বাঞ্ছারামপুর, ব্রাহ্মণবাড়িয়া",W/2,1328);
+}
+rl.onchange=function(){du.value=DUTY[rl.value];draw()};
+nm.oninput=draw;du.oninput=draw;
+$("ph").onchange=function(e){
+  var f=e.target.files&&e.target.files[0];if(!f)return;
+  var u=URL.createObjectURL(f),i=new Image();
+  i.onload=function(){img=i;draw();URL.revokeObjectURL(u)};i.src=u;
+};
+function blob(cb){cv.toBlob(cb,"image/png")}
+function fname(){return "abhinandan-"+(nm.value.trim()||"card").replace(/\s+/g,"-")+".png"}
+$("dl").onclick=function(){
+  blob(function(b){
+    var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fname();document.body.appendChild(a);a.click();a.remove();
+    $("hint").textContent="সংরক্ষণ না হলে ওপরের কার্ডের ছবিটা চেপে ধরে \"ছবি সংরক্ষণ\" বেছে নিন।";
+  });
+};
+if(navigator.canShare&&navigator.share){
+  $("sh").style.display="block";
+  $("sh").onclick=function(){
+    blob(function(b){
+      var f=new File([b],fname(),{type:"image/png"});
+      if(navigator.canShare({files:[f]}))navigator.share({files:[f],title:"অভিনন্দন"}).catch(function(){});
+      else $("hint").textContent="এই ফোনে সরাসরি শেয়ার হচ্ছে না। ছবি সংরক্ষণ করে পাঠান।";
+    });
+  };
+}
+draw();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+</script>
+</body>
+</html>
